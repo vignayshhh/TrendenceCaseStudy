@@ -336,14 +336,14 @@ That's it! The new node type is now fully integrated into the system.
 
 ### Core Features
 
-✅ **Drag and Drop Canvas**
+ **Drag and Drop Canvas**
 
 - React Flow integration with custom node types
 - Smooth drag-and-drop from sidebar to canvas
 - Edge creation by dragging from node handles
 - Zoom, pan, and mini-map navigation
 
-✅ **Node System**
+ **Node System**
 
 - Five node types: Start, Task, Approval, Automated, End
 - Custom visual components for each node type
@@ -365,7 +365,7 @@ That's it! The new node type is now fully integrated into the system.
 - Status indicators (pending, running, completed, failed)
 - Cycle detection in workflow graphs
 
-✅ **State Management**
+ **State Management**
 
 - Zustand store with devtools integration
 - Undo/redo with auto-save history (50-state limit)
