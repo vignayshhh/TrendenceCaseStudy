@@ -1,26 +1,28 @@
 /**
  * End Node Component
- * 
+ *
  * Visual representation of an end node.
  * This marks the termination point of a workflow.
  */
 
-import { memo } from 'react';
-import { Handle, Position, NodeProps } from 'reactflow';
-import { Square } from 'lucide-react';
-import { WorkflowNodeData } from '../types';
+import { memo } from "react";
+import { Handle, Position, NodeProps } from "reactflow";
+import { Square } from "lucide-react";
+import { WorkflowNodeData } from "../types";
+import { NodeValidationBadge } from "./NodeValidationBadge";
 
-const EndNode = ({ data, selected }: NodeProps<WorkflowNodeData>) => {
+const EndNode = ({ id, data, selected }: NodeProps<WorkflowNodeData>) => {
   const config = data.config;
 
   return (
     <div
-      className={`px-4 py-3 rounded-lg border-2 min-w-[180px] transition-all ${
+      className={`relative px-4 py-3 rounded-lg border-2 min-w-[180px] transition-all ${
         selected
-          ? 'border-blue-500 bg-blue-50 shadow-lg'
-          : 'border-red-300 bg-red-50 hover:border-red-400'
+          ? "border-blue-500 bg-blue-50 shadow-lg"
+          : "border-red-300 bg-red-50 hover:border-red-400"
       }`}
     >
+      <NodeValidationBadge nodeId={id} />
       {/* Input handle */}
       <Handle
         type="target"

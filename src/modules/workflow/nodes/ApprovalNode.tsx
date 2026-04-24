@@ -1,26 +1,28 @@
 /**
  * Approval Node Component
- * 
+ *
  * Visual representation of an approval node.
  * Approval nodes represent decision points requiring human approval.
  */
 
-import { memo } from 'react';
-import { Handle, Position, NodeProps } from 'reactflow';
-import { ShieldCheck } from 'lucide-react';
-import { WorkflowNodeData } from '../types';
+import { memo } from "react";
+import { Handle, Position, NodeProps } from "reactflow";
+import { ShieldCheck } from "lucide-react";
+import { WorkflowNodeData } from "../types";
+import { NodeValidationBadge } from "./NodeValidationBadge";
 
-const ApprovalNode = ({ data, selected }: NodeProps<WorkflowNodeData>) => {
+const ApprovalNode = ({ id, data, selected }: NodeProps<WorkflowNodeData>) => {
   const config = data.config;
 
   return (
     <div
-      className={`px-4 py-3 rounded-lg border-2 min-w-[180px] transition-all ${
+      className={`relative px-4 py-3 rounded-lg border-2 min-w-[180px] transition-all ${
         selected
-          ? 'border-blue-500 bg-blue-50 shadow-lg'
-          : 'border-purple-300 bg-purple-50 hover:border-purple-400'
+          ? "border-blue-500 bg-blue-50 shadow-lg"
+          : "border-purple-300 bg-purple-50 hover:border-purple-400"
       }`}
     >
+      <NodeValidationBadge nodeId={id} />
       {/* Input handle */}
       <Handle
         type="target"

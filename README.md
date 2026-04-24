@@ -53,7 +53,7 @@ The architecture enforces clear separation of concerns across multiple layers:
 The application uses TypeScript discriminated unions for type-safe node configurations:
 
 ```typescript
-type NodeConfig = 
+type NodeConfig =
   | StartNodeConfig
   | TaskNodeConfig
   | ApprovalNodeConfig
@@ -72,6 +72,7 @@ Each node type has its own specific configuration schema, ensuring compile-time 
 **Decision:** Used Zustand for state management instead of React Context API.
 
 **Rationale:**
+
 - **Performance:** Zustand prevents unnecessary re-renders by only updating components that subscribe to specific state slices
 - **Simplicity:** No Provider wrapping required, reducing component nesting
 - **DevTools:** Built-in Redux DevTools integration for debugging
@@ -83,6 +84,7 @@ Each node type has its own specific configuration schema, ensuring compile-time 
 **Decision:** Used React Flow as the graph visualization library.
 
 **Rationale:**
+
 - **Feature-Rich:** Built-in drag-and-drop, edge creation, zoom/pan, and mini-map
 - **Customization:** Extensible node types and edge styles
 - **Performance:** Optimized rendering for large graphs
@@ -94,6 +96,7 @@ Each node type has its own specific configuration schema, ensuring compile-time 
 **Decision:** Implemented a schema-driven dynamic form system instead of creating individual form components for each node type.
 
 **Rationale:**
+
 - **Scalability:** Adding new node types only requires defining a schema, not a new form component
 - **Maintainability:** Single source of truth for form field definitions
 - **Consistency:** Uniform form behavior across all node types
@@ -105,6 +108,7 @@ Each node type has its own specific configuration schema, ensuring compile-time 
 **Decision:** Implemented a mock API layer instead of connecting to a real backend.
 
 **Rationale:**
+
 - **Prototype Speed:** Enables full functionality without backend dependencies
 - **Testing:** Predictable behavior for development and testing
 - **Portability:** Easy to swap with real API calls when ready
@@ -115,6 +119,7 @@ Each node type has its own specific configuration schema, ensuring compile-time 
 **Decision:** Organized code by feature (workflow module) rather than by technical layer (components, hooks, etc.).
 
 **Rationale:**
+
 - **Cohesion:** Related code lives together, making it easier to understand feature context
 - **Scalability:** New features can be added as independent modules
 - **Onboarding:** Easier for new developers to find code for specific features
@@ -133,17 +138,17 @@ interface WorkflowState {
   // Graph state
   nodes: WorkflowNode[];
   edges: WorkflowEdge[];
-  
+
   // Selection state
   selectedNodeId: string | null;
-  
+
   // Simulation state
   simulation: SimulationPanelState;
-  
+
   // History (undo/redo)
   history: WorkflowGraph[];
   historyIndex: number;
-  
+
   // Actions for each state slice
   ...
 }
@@ -187,16 +192,16 @@ The system is designed to make adding new node types straightforward. Here's the
 Add the new node type to the type system in `src/modules/workflow/types/index.ts`:
 
 ```typescript
-export type NodeType = 
-  | 'start' 
-  | 'task' 
-  | 'approval' 
-  | 'automated' 
-  | 'end'
-  | 'conditional'; // New type
+export type NodeType =
+  | "start"
+  | "task"
+  | "approval"
+  | "automated"
+  | "end"
+  | "conditional"; // New type
 
 export interface ConditionalNodeConfig extends BaseNodeConfig {
-  type: 'conditional';
+  type: "conditional";
   data: {
     condition: string;
     trueBranch: string;
@@ -210,7 +215,7 @@ export interface ConditionalNodeConfig extends BaseNodeConfig {
 Update the `NodeConfig` union type:
 
 ```typescript
-export type NodeConfig = 
+export type NodeConfig =
   | StartNodeConfig
   | TaskNodeConfig
   | ApprovalNodeConfig
@@ -227,11 +232,11 @@ Add default configuration in `src/modules/workflow/types/nodeSchemas.ts`:
 export const DEFAULT_NODE_CONFIGS = {
   // ... existing configs
   conditional: {
-    type: 'conditional' as const,
+    type: "conditional" as const,
     data: {
-      condition: '',
-      trueBranch: '',
-      falseBranch: '',
+      condition: "",
+      trueBranch: "",
+      falseBranch: "",
     },
   },
 };
@@ -245,21 +250,21 @@ Define the form schema in `src/modules/workflow/types/nodeSchemas.ts`:
 export const NODE_FORM_SCHEMAS: Record<NodeType, FormSchema> = {
   // ... existing schemas
   conditional: {
-    nodeType: 'conditional',
+    nodeType: "conditional",
     fields: [
       {
-        name: 'label',
-        type: 'text',
-        label: 'Node Label',
+        name: "label",
+        type: "text",
+        label: "Node Label",
         required: true,
-        defaultValue: 'Conditional',
+        defaultValue: "Conditional",
       },
       {
-        name: 'condition',
-        type: 'textarea',
-        label: 'Condition Expression',
+        name: "condition",
+        type: "textarea",
+        label: "Condition Expression",
         required: true,
-        placeholder: 'e.g., employee.salary > 50000',
+        placeholder: "e.g., employee.salary > 50000",
       },
       // ... more fields
     ],
@@ -296,9 +301,9 @@ export default memo(ConditionalNode);
 Export and register the node in `src/modules/workflow/nodes/index.ts`:
 
 ```typescript
-import ConditionalNode from './ConditionalNode';
+import ConditionalNode from "./ConditionalNode";
 
-export { default as ConditionalNode } from './ConditionalNode';
+export { default as ConditionalNode } from "./ConditionalNode";
 
 export const nodeTypes = {
   // ... existing types
@@ -332,24 +337,28 @@ That's it! The new node type is now fully integrated into the system.
 ### Core Features
 
 ✅ **Drag and Drop Canvas**
+
 - React Flow integration with custom node types
 - Smooth drag-and-drop from sidebar to canvas
 - Edge creation by dragging from node handles
 - Zoom, pan, and mini-map navigation
 
 ✅ **Node System**
+
 - Five node types: Start, Task, Approval, Automated, End
 - Custom visual components for each node type
 - Type-safe configuration using discriminated unions
 - Extensible architecture for adding new node types
 
 ✅ **Dynamic Configuration**
+
 - Schema-driven form generation
 - Real-time configuration updates
 - Form validation with error handling
 - Support for multiple field types (text, select, date, etc.)
 
 ✅ **Workflow Simulation**
+
 - Mock API with realistic async behavior
 - Topological sort for execution order
 - Step-by-step execution logs
@@ -357,12 +366,27 @@ That's it! The new node type is now fully integrated into the system.
 - Cycle detection in workflow graphs
 
 ✅ **State Management**
+
 - Zustand store with devtools integration
-- Undo/redo functionality with history stack
+- Undo/redo with auto-save history (50-state limit)
 - Optimized selectors for performance
 - Single source of truth for workflow state
 
+✅ **Export/Import Workflow**
+
+- Export workflow to JSON file
+- Import workflow from JSON file (fully functional)
+- Complete graph state preservation
+
+✅ **Visual Validation**
+
+- Real-time validation status in header (error count badge)
+- Per-node validation badges with warning icons
+- Hover tooltips showing specific error messages
+- Checks: missing start/end, disconnected nodes, cycles, required fields
+
 ✅ **UI/UX**
+
 - Clean, modern interface with Tailwind CSS
 - Three-column layout: Sidebar | Canvas | Configuration
 - Responsive design with proper overflow handling
@@ -372,29 +396,34 @@ That's it! The new node type is now fully integrated into the system.
 ### Architecture & Engineering
 
 ✅ **Type Safety**
+
 - Comprehensive TypeScript coverage
 - Discriminated unions for node types
 - Strict type checking enabled
 - Proper type exports and imports
 
 ✅ **Code Organization**
+
 - Feature-based folder structure
 - Clear separation of concerns
 - Reusable shared components
 - Centralized type definitions
 
 ✅ **Custom Hooks**
+
 - `useWorkflow`: Workflow validation and serialization
 - `useNodes`: Node creation and management
 - `useSimulation`: Simulation execution and logs
 
 ✅ **Mock API Layer**
+
 - Abstracted API calls
 - Simulated network delays
 - Realistic execution simulation
 - Easy to replace with real backend
 
 ✅ **Developer Experience**
+
 - Hot module replacement via Vite
 - ESLint configuration
 - Path aliases for clean imports
@@ -464,17 +493,19 @@ With more time, the following enhancements would be valuable:
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - npm or yarn
 
 ### Installation
 
 1. Install dependencies:
+
 ```bash
 npm install
 ```
 
 2. Start the development server:
+
 ```bash
 npm run dev
 ```

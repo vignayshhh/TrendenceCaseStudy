@@ -16,15 +16,7 @@ import {
   SimulationPanel,
 } from "./modules/workflow/components";
 import { useSimulation } from "./modules/workflow/hooks/useSimulation";
-import {
-  Play,
-  RotateCcw,
-  Undo2,
-  Redo2,
-  Download,
-  Upload,
-  AlertTriangle,
-} from "lucide-react";
+import { Play, RotateCcw, Download, Upload, AlertTriangle } from "lucide-react";
 import { useWorkflow } from "./modules/workflow/hooks/useWorkflow";
 import { useWorkflowStore } from "./modules/workflow/store/workflowStore";
 

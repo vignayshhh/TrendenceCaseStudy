@@ -1,26 +1,28 @@
 /**
  * Start Node Component
- * 
+ *
  * Visual representation of a workflow start node.
  * This is the entry point for any workflow.
  */
 
-import { memo } from 'react';
-import { Handle, Position, NodeProps } from 'reactflow';
-import { Play } from 'lucide-react';
-import { WorkflowNodeData } from '../types';
+import { memo } from "react";
+import { Handle, Position, NodeProps } from "reactflow";
+import { Play } from "lucide-react";
+import { WorkflowNodeData } from "../types";
+import { NodeValidationBadge } from "./NodeValidationBadge";
 
-const StartNode = ({ data, selected }: NodeProps<WorkflowNodeData>) => {
+const StartNode = ({ id, data, selected }: NodeProps<WorkflowNodeData>) => {
   const config = data.config;
 
   return (
     <div
-      className={`px-4 py-3 rounded-lg border-2 min-w-[180px] transition-all ${
+      className={`relative px-4 py-3 rounded-lg border-2 min-w-[180px] transition-all ${
         selected
-          ? 'border-blue-500 bg-blue-50 shadow-lg'
-          : 'border-green-500 bg-green-50 hover:border-green-600'
+          ? "border-blue-500 bg-blue-50 shadow-lg"
+          : "border-green-500 bg-green-50 hover:border-green-600"
       }`}
     >
+      <NodeValidationBadge nodeId={id} />
       {/* Output handle */}
       <Handle
         type="source"

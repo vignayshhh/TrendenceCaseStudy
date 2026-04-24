@@ -19,8 +19,8 @@ import {
   WorkflowGraph,
   NodeConfig,
   ExecutionLog,
-  SelectedNodeState,
   SimulationPanelState,
+  ValidationError,
 } from "../types";
 
 interface WorkflowState {

@@ -1,26 +1,28 @@
 /**
  * Automated Node Component
- * 
+ *
  * Visual representation of an automated node.
  * Automated nodes represent system-triggered actions like sending emails or generating documents.
  */
 
-import { memo } from 'react';
-import { Handle, Position, NodeProps } from 'reactflow';
-import { Zap } from 'lucide-react';
-import { WorkflowNodeData } from '../types';
+import { memo } from "react";
+import { Handle, Position, NodeProps } from "reactflow";
+import { Zap } from "lucide-react";
+import { WorkflowNodeData } from "../types";
+import { NodeValidationBadge } from "./NodeValidationBadge";
 
-const AutomatedNode = ({ data, selected }: NodeProps<WorkflowNodeData>) => {
+const AutomatedNode = ({ id, data, selected }: NodeProps<WorkflowNodeData>) => {
   const config = data.config;
 
   return (
     <div
-      className={`px-4 py-3 rounded-lg border-2 min-w-[180px] transition-all ${
+      className={`relative px-4 py-3 rounded-lg border-2 min-w-[180px] transition-all ${
         selected
-          ? 'border-blue-500 bg-blue-50 shadow-lg'
-          : 'border-orange-300 bg-orange-50 hover:border-orange-400'
+          ? "border-blue-500 bg-blue-50 shadow-lg"
+          : "border-orange-300 bg-orange-50 hover:border-orange-400"
       }`}
     >
+      <NodeValidationBadge nodeId={id} />
       {/* Input handle */}
       <Handle
         type="target"
